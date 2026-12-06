@@ -32,7 +32,7 @@ export default function Hero() {
           <Reveal delay={80}>
             <h1 className="hero__title" id="hero-title">
               <span>Methila</span>
-              <em>M.</em>
+              <em>M</em>
             </h1>
           </Reveal>
 

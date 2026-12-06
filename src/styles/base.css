@@ -12,8 +12,8 @@
   --ink-soft: #3d4047;
   --muted: #54554d;
   --faint: #62635a;
-  --rule: rgba(18, 20, 26, 0.16);
-  --rule-strong: rgba(18, 20, 26, 0.32);
+  --rule: rgba(var(--ink-rgb), 0.16);
+  --rule-strong: rgba(var(--ink-rgb), 0.32);
   --cobalt: #1b34e8;
   --cobalt-deep: #1426b2;
   --cobalt-wash: rgba(27, 52, 232, 0.08);
@@ -21,16 +21,64 @@
   --orange-deep: #b93a12;
   --orange-wash: rgba(255, 90, 45, 0.11);
   --ok: #147a4b;
-  --paper-line: rgba(244, 239, 229, 0.18);
-  --paper-soft: rgba(244, 239, 229, 0.68);
+  --paper-line: rgba(var(--paper-rgb), 0.18);
+  --paper-soft: rgba(var(--paper-rgb), 0.68);
   --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'Azeret Mono Variable', 'Azeret Mono', ui-monospace, 'SFMono-Regular', monospace;
   --gutter: clamp(16px, 4vw, 52px);
   --max-width: 1320px;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ink-rgb: 18, 20, 26;
+  --paper-rgb: 244, 239, 229;
   color-scheme: light;
 }
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0d0f13;
+  --paper-2: #12151b;
+  --paper-3: #181c25;
+  --card: #14171d;
+  --ink: #e9e5d8;
+  --ink-rgb: 233, 229, 216;
+  --ink-soft: #cfc8b6;
+  --muted: #a29a88;
+  --faint: #8a8372;
+  --rule: rgba(233, 229, 216, 0.16);
+  --rule-strong: rgba(233, 229, 216, 0.34);
+  --cobalt: #5b7cfa;
+  --cobalt-deep: #3f55d8;
+  --cobalt-wash: rgba(91, 124, 250, 0.12);
+  --orange: #ff6a3d;
+  --orange-deep: #b03a12;
+  --orange-wash: rgba(255, 106, 61, 0.13);
+  --ok: #46c98a;
+  --paper-rgb: 13, 15, 18;
+  --paper-line: rgba(233, 229, 216, 0.16);
+  --paper-soft: rgba(233, 229, 216, 0.68);
+}
+
+[data-theme='dark'] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+[data-theme='dark'] .site-footer {
+  background: #0a0c10;
+  color: var(--ink);
+}
+
+[data-theme='dark'] .back-to-top {
+  background: #10131a;
+  border-color: rgba(233, 229, 216, 0.32);
+  color: var(--ink);
+}
+
+[data-theme='dark'] .back-to-top:hover {
+  background: var(--cobalt);
+}
+
 
 *,
 *::before,
@@ -105,6 +153,17 @@ svg {
 :focus-visible {
   outline: 2px solid var(--cobalt);
   outline-offset: 4px;
+}
+
+/* Smooth theme transition ----------------------------------------- */
+
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, opacity !important;
+  transition-duration: 0.55s !important;
+  transition-timing-function: var(--ease) !important;
 }
 
 .section--skills :focus-visible,
@@ -244,7 +303,7 @@ svg {
 .page-texture__columns {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, rgba(18, 20, 26, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(var(--ink-rgb), 0.045) 1px, transparent 1px);
   background-size: 25% 100%;
   opacity: 0.55;
 }
@@ -270,7 +329,7 @@ svg {
   font-weight: 600;
   letter-spacing: -0.08em;
   line-height: 0.7;
-  -webkit-text-stroke: 1px rgba(18, 20, 26, 0.055);
+  -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.055);
   user-select: none;
 }
 
@@ -281,7 +340,7 @@ svg {
   top: 0;
   z-index: 80;
   border-bottom: 1px solid transparent;
-  background: rgba(244, 239, 229, 0.82);
+  background: rgba(var(--paper-rgb), 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transition:
@@ -291,7 +350,7 @@ svg {
 
 .masthead.is-scrolled {
   border-bottom-color: var(--rule);
-  background: rgba(244, 239, 229, 0.94);
+  background: rgba(var(--paper-rgb), 0.94);
 }
 
 .masthead__inner {
@@ -462,13 +521,39 @@ svg {
   color: var(--paper);
 }
 
+.masthead__theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.masthead__theme-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.masthead__theme-toggle svg {
+  flex-shrink: 0;
+}
+
 /* Mobile drawer --------------------------------------------------- */
 
 .nav-scrim {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(18, 20, 26, 0.45);
+  background: rgba(var(--ink-rgb), 0.45);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s var(--ease);
@@ -512,7 +597,7 @@ svg {
   font-style: italic;
   font-weight: 600;
   line-height: 0.7;
-  -webkit-text-stroke: 1px rgba(18, 20, 26, 0.07);
+  -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.07);
   pointer-events: none;
 }
 
@@ -842,7 +927,7 @@ svg {
   place-items: center;
   width: 52px;
   height: 52px;
-  border: 1px solid rgba(244, 239, 229, 0.42);
+  border: 1px solid rgba(var(--paper-rgb), 0.42);
   border-radius: 50%;
   color: var(--paper);
   font-family: var(--font-display);
@@ -874,7 +959,7 @@ svg {
 }
 
 .footer-brand__copy small {
-  color: rgba(244, 239, 229, 0.64);
+  color: rgba(var(--paper-rgb), 0.64);
   font-family: var(--font-mono);
   font-size: 0.46rem;
   letter-spacing: 0.13em;
@@ -904,7 +989,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgba(244, 239, 229, 0.56);
+  color: rgba(var(--paper-rgb), 0.56);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.05em;
@@ -932,7 +1017,7 @@ svg {
   flex-wrap: wrap;
   gap: 10px 24px;
   padding-top: 20px;
-  color: rgba(244, 239, 229, 0.6);
+  color: rgba(var(--paper-rgb), 0.6);
   font-family: var(--font-mono);
   font-size: 0.48rem;
   letter-spacing: 0.1em;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { navLinks, profile } from '../data/portfolio';
 import { ArrowDown, ArrowUpRight, Close, Github, Linkedin, Mail, Menu } from './Icons';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -162,6 +163,7 @@ export default function Header() {
             <a className="masthead__resume" href={profile.resume} download={profile.resumeName}>
               Résumé <ArrowDown size={13} />
             </a>
+            <ThemeToggle />
             <button
               ref={toggleRef}
               type="button"

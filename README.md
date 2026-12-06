@@ -71,6 +71,10 @@ path in `src/data/portfolio.js`.
 
 ## Notes
 
-- Motion respects `prefers-reduced-motion`.
+- Light and dark themes share the same design tokens; the choice is stored per browser and falls back to
+  `prefers-color-scheme`.
+- Theme switches animate smoothly via a temporary global transition window.
+- Sections and the hero enter with scroll-driven transitions (`animation-timeline: view`) that replay in
+  both scroll directions; motion respects `prefers-reduced-motion`.
 - The mobile navigation traps focus with `inert`, supports Escape, and locks page scroll.
 - All decorative telemetry in the hero and case-file panels is simulated and marked as such.

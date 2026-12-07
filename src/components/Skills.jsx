@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { skillGroups } from '../data/portfolio';
 import { ArrowUpRight } from './Icons';
 import Reveal from './Reveal';
@@ -20,8 +21,59 @@ const workingLoop = [
 ];
 
 export default function Skills() {
+  const sectionRef = useRef(null);
+
+  // Floating chips snap back when hovered. Because a chip can drift outside
+  // its resting box, plain :hover flickers at the edges — keep a chip settled
+  // while the cursor is anywhere inside its float envelope.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    let active = null;
+
+    const settle = (chip) => {
+      if (chip === active) return;
+      active?.classList.remove('is-settled');
+      active = chip;
+      active?.classList.add('is-settled');
+    };
+
+    const onPointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+
+      const chip = event.target.closest?.('.skill-row__items > li');
+      if (chip && section.contains(chip)) {
+        settle(chip);
+        return;
+      }
+
+      if (!active) return;
+
+      const rect = active.getBoundingClientRect();
+      const inside =
+        event.clientX > rect.left - 10 &&
+        event.clientX < rect.right + 10 &&
+        event.clientY > rect.top - 20 &&
+        event.clientY < rect.bottom + 6;
+
+      if (!inside) settle(null);
+    };
+
+    const onPointerLeave = () => settle(null);
+
+    section.addEventListener('pointermove', onPointerMove);
+    section.addEventListener('pointerleave', onPointerLeave);
+
+    return () => {
+      section.removeEventListener('pointermove', onPointerMove);
+      section.removeEventListener('pointerleave', onPointerLeave);
+      active?.classList.remove('is-settled');
+    };
+  }, []);
+
   return (
-    <section id="skills" className="section section--skills">
+    <section id="skills" className="section section--skills" ref={sectionRef}>
       <span className="skills__ghost" aria-hidden="true">
         INDEX
       </span>

@@ -1363,7 +1363,7 @@
 .skill-row__items {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-top: 12px;
   padding-left: 38px;
 }
@@ -1377,16 +1377,65 @@
   letter-spacing: 0.025em;
   line-height: 1.4;
   text-transform: uppercase;
+  animation: chip-float 5.6s ease-in-out infinite;
+  will-change: transform;
   transition:
     border-color 0.18s var(--ease),
     color 0.18s var(--ease),
     background-color 0.18s var(--ease);
 }
 
-.skill-row__items li:hover {
-  border-color: rgba(255, 90, 45, 0.6);
-  background: rgba(255, 90, 45, 0.08);
+.skill-row__items li:nth-child(4n + 1) {
+  animation-duration: 5.1s;
+  animation-delay: -1.4s;
+}
+
+.skill-row__items li:nth-child(4n + 2) {
+  animation-duration: 6.9s;
+  animation-delay: -3.6s;
+}
+
+.skill-row__items li:nth-child(4n + 3) {
+  animation-duration: 5.9s;
+  animation-delay: -2.2s;
+}
+
+.skill-row__items li:nth-child(4n) {
+  animation-duration: 7.6s;
+  animation-delay: -0.7s;
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(4px, -8px) rotate(1.8deg);
+  }
+  45% {
+    transform: translate(-3px, -15px) rotate(-1.6deg);
+  }
+  70% {
+    transform: translate(2px, -6px) rotate(1deg);
+  }
+  85% {
+    transform: translate(-2px, -12px) rotate(-0.8deg);
+  }
+}
+
+.skill-row__items li.is-settled {
+  animation: none;
+  transform: none;
+  border-color: rgba(255, 90, 45, 0.65);
+  background: rgba(255, 90, 45, 0.1);
   color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-row__items li {
+    animation: none;
+  }
 }
 
 /* Credentials ----------------------------------------------------- */

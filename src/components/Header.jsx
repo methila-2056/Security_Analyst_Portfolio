@@ -129,17 +129,6 @@ export default function Header() {
     <>
       <header className={`masthead ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="frame masthead__inner">
-          <a className="brand" href="#top">
-            <span className="brand__monogram" aria-hidden="true">
-              M<i>.</i>
-            </span>
-            <span className="brand__copy">
-              <strong>METHILA M</strong>
-              <span>CYBERSECURITY ANALYST</span>
-            </span>
-            <span className="sr-only">Back to top</span>
-          </a>
-
           <nav className="desktop-nav" aria-label="Primary navigation">
             <ul>
               {navLinks.map((link) => (

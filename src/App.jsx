@@ -25,19 +25,19 @@ export default function App() {
     const fadeIn = (el) =>
       el.animate(
         [
-          { opacity: 0, transform: 'translateY(80px) scale(0.97)' },
+          { opacity: 0, transform: 'translateY(80px) scale(0.96)' },
           { opacity: 1, transform: 'translateY(0px) scale(1)' },
         ],
-        { duration: 950, easing: EASE, fill: 'forwards' }
+        { duration: 1000, easing: EASE, fill: 'forwards' }
       );
 
     const fadeOut = (el) =>
       el.animate(
         [
           { opacity: 1, transform: 'translateY(0px) scale(1)' },
-          { opacity: 0, transform: 'translateY(-40px) scale(0.97)' },
+          { opacity: 0, transform: 'translateY(-70px) scale(0.94)' },
         ],
-        { duration: 900, easing: EASE, fill: 'forwards' }
+        { duration: 1000, easing: EASE, fill: 'forwards' }
       );
 
     const handleEntries = (entries) => {

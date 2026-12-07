@@ -1131,9 +1131,9 @@
 
 .section--skills {
   overflow: hidden;
-  border-block: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border-block: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .skills__ghost {
@@ -1147,17 +1147,17 @@
   font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 1;
-  -webkit-text-stroke: 1px rgba(var(--paper-rgb), 0.06);
+  -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.06);
   pointer-events: none;
   user-select: none;
 }
 
 .section--skills .chapter {
-  border-top-color: rgba(var(--paper-rgb), 0.28);
+  border-top-color: rgba(var(--ink-rgb), 0.28);
 }
 
 .section--skills .chapter__rail {
-  color: rgba(var(--paper-rgb), 0.58);
+  color: rgba(var(--ink-rgb), 0.58);
 }
 
 .section--skills .chapter__index {
@@ -1165,15 +1165,15 @@
 }
 
 .section--skills .chapter__rule {
-  background: rgba(var(--paper-rgb), 0.2);
+  background: rgba(var(--ink-rgb), 0.2);
 }
 
 .section--skills .chapter__meta {
-  color: rgba(var(--paper-rgb), 0.62);
+  color: rgba(var(--ink-rgb), 0.62);
 }
 
 .section--skills .chapter__title {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .section--skills .chapter__title em {
@@ -1181,7 +1181,7 @@
 }
 
 .section--skills .chapter__description {
-  color: rgba(var(--paper-rgb), 0.66);
+  color: rgba(var(--ink-rgb), 0.66);
 }
 
 .skills-layout {
@@ -1196,8 +1196,8 @@
   position: sticky;
   top: 106px;
   padding: 22px;
-  border: 1px solid rgba(var(--paper-rgb), 0.22);
-  background: rgba(var(--paper-rgb), 0.035);
+  border: 1px solid rgba(var(--ink-rgb), 0.22);
+  background: rgba(var(--ink-rgb), 0.035);
 }
 
 .skills-ledger__head {
@@ -1209,7 +1209,7 @@
 
 .skills-ledger .micro-label,
 .skills-loop .micro-label {
-  color: rgba(var(--paper-rgb), 0.52);
+  color: rgba(var(--ink-rgb), 0.52);
 }
 
 .skills-ledger__count {
@@ -1217,16 +1217,16 @@
   place-items: center;
   width: 26px;
   height: 26px;
-  border: 1px solid rgba(var(--paper-rgb), 0.24);
+  border: 1px solid rgba(var(--ink-rgb), 0.24);
   border-radius: 50%;
-  color: rgba(var(--paper-rgb), 0.55);
+  color: rgba(var(--ink-rgb), 0.55);
   font-family: var(--font-mono);
   font-size: 0.48rem;
 }
 
 .skills-stack {
   margin-top: 12px;
-  border-top: 1px solid rgba(var(--paper-rgb), 0.16);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.16);
 }
 
 .skills-stack li {
@@ -1235,7 +1235,7 @@
   align-items: baseline;
   gap: 8px;
   padding: 9px 0;
-  border-bottom: 1px dashed rgba(var(--paper-rgb), 0.16);
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.16);
 }
 
 .skills-stack__index {
@@ -1251,7 +1251,7 @@
 }
 
 .skills-stack__role {
-  color: rgba(var(--paper-rgb), 0.62);
+  color: rgba(var(--ink-rgb), 0.62);
   font-family: var(--font-mono);
   font-size: 0.42rem;
   letter-spacing: 0.03em;
@@ -1261,7 +1261,7 @@
 .skills-loop {
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid rgba(var(--paper-rgb), 0.2);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.2);
 }
 
 .skills-loop ol {
@@ -1287,7 +1287,7 @@
 }
 
 .skills-loop span {
-  color: rgba(var(--paper-rgb), 0.56);
+  color: rgba(var(--ink-rgb), 0.56);
   font-size: 0.62rem;
   line-height: 1.55;
 }
@@ -1295,14 +1295,14 @@
 .skills-ledger__foot {
   margin-top: 22px;
   padding-top: 14px;
-  border-top: 1px solid rgba(var(--paper-rgb), 0.16);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.16);
 }
 
 .skills-ledger__foot p {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-style: italic;
-  color: rgba(var(--paper-rgb), 0.82);
+  color: rgba(var(--ink-rgb), 0.82);
 }
 
 .skills-ledger__foot a {
@@ -1311,8 +1311,8 @@
   gap: 5px;
   margin-top: 8px;
   padding-bottom: 2px;
-  border-bottom: 1px solid rgba(var(--paper-rgb), 0.45);
-  color: rgba(var(--paper-rgb), 0.62);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.45);
+  color: rgba(var(--ink-rgb), 0.62);
   font-family: var(--font-mono);
   font-size: 0.48rem;
   letter-spacing: 0.04em;
@@ -1324,12 +1324,12 @@
 }
 
 .skills-list {
-  border-top: 1px solid rgba(var(--paper-rgb), 0.2);
+  border-top: 1px solid rgba(var(--ink-rgb), 0.2);
 }
 
 .skill-row {
   padding: 20px 0;
-  border-bottom: 1px solid rgba(var(--paper-rgb), 0.2);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.2);
 }
 
 .skill-row__head {
@@ -1354,7 +1354,7 @@
 }
 
 .skill-row__count {
-  color: rgba(var(--paper-rgb), 0.6);
+  color: rgba(var(--ink-rgb), 0.6);
   font-family: var(--font-mono);
   font-size: 0.42rem;
   letter-spacing: 0.04em;
@@ -1370,8 +1370,8 @@
 
 .skill-row__items li {
   padding: 4px 7px;
-  border: 1px solid rgba(var(--paper-rgb), 0.18);
-  color: rgba(var(--paper-rgb), 0.72);
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  color: rgba(var(--ink-rgb), 0.72);
   font-family: var(--font-mono);
   font-size: 0.46rem;
   letter-spacing: 0.025em;
@@ -1386,7 +1386,7 @@
 .skill-row__items li:hover {
   border-color: rgba(255, 90, 45, 0.6);
   background: rgba(255, 90, 45, 0.08);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 /* Credentials ----------------------------------------------------- */

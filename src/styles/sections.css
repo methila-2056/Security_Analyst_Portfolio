@@ -250,8 +250,9 @@
 .hero__seal {
   position: absolute;
   z-index: 3;
+  right: -34px;
   bottom: -96px;
-  left: -34px;
+  left: auto;
 }
 
 .hero__seal .seal {
@@ -2112,7 +2113,8 @@
   }
 
   .hero__seal {
-    left: -16px;
+    right: -16px;
+    left: auto;
   }
 
   .role {

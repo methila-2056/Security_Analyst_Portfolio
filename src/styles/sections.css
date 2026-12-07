@@ -1363,17 +1363,17 @@
 .skill-row__items {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 11px;
+  gap: 6px;
+  margin-top: 12px;
   padding-left: 38px;
 }
 
 .skill-row__items li {
-  padding: 4px 7px;
+  padding: 5px 9px;
   border: 1px solid rgba(var(--ink-rgb), 0.18);
   color: rgba(var(--ink-rgb), 0.72);
   font-family: var(--font-mono);
-  font-size: 0.46rem;
+  font-size: 0.6rem;
   letter-spacing: 0.025em;
   line-height: 1.4;
   text-transform: uppercase;

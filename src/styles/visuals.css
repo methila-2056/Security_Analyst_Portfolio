@@ -91,6 +91,25 @@
   color: var(--paper);
 }
 
+[data-theme='dark'] .signal-board,
+[data-theme='dark'] .assrd-panel,
+[data-theme='dark'] .packet-panel {
+  color: #e9e5d8;
+}
+
+[data-theme='dark'] .signal-board__id,
+[data-theme='dark'] .monitor-top__id {
+  color: #e9e5d8;
+}
+
+[data-theme='dark'] .signal-board__metrics dt {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .signal-board__metrics dd {
+  color: #e9e5d8;
+}
+
 .signal-board::after,
 .assrd-panel::after,
 .packet-panel::after {
@@ -1022,4 +1041,151 @@
     left: calc(100% - 7px);
     opacity: 0;
   }
+}
+
+/* Dark theme — visibility fixes (console / packet surfaces) ------- */
+
+[data-theme='dark'] .packet-panel__trace {
+  border-top-color: rgba(233, 229, 216, 0.13);
+}
+
+[data-theme='dark'] .packet-tracks {
+  gap: 1px;
+}
+
+[data-theme='dark'] .packet-track {
+  border-bottom-color: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .packet-track__line {
+  background: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .packet-track__line::before,
+[data-theme='dark'] .packet-track__line::after {
+  background: rgba(233, 229, 216, 0.26);
+}
+
+[data-theme='dark'] .packet-track__detail {
+  color: rgba(233, 229, 216, 0.5);
+}
+
+[data-theme='dark'] .packet-panel__hex {
+  background: rgba(233, 229, 216, 0.06);
+  border-color: rgba(233, 229, 216, 0.16);
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .packet-panel__hex > span:first-child {
+  color: var(--orange);
+}
+
+[data-theme='dark'] .packet-panel__hex-muted {
+  color: rgba(233, 229, 216, 0.22);
+}
+
+[data-theme='dark'] .packet-panel__bottom {
+  border-top-color: rgba(233, 229, 216, 0.13);
+}
+
+[data-theme='dark'] .monitor-top,
+[data-theme='dark'] .monitor-grid {
+  color: #e9e5d8;
+}
+
+[data-theme='dark'] .signal-board__top,
+[data-theme='dark'] .monitor-top {
+  color: #e9e5d8;
+}
+
+[data-theme='dark'] .signal-board__mode,
+[data-theme='dark'] .monitor-top__live {
+  color: rgba(233, 229, 216, 0.6);
+}
+
+[data-theme='dark'] .signal-board__row,
+[data-theme='dark'] .monitor-row {
+  color: rgba(233, 229, 216, 0.68);
+}
+
+[data-theme='dark'] .signal-board__tiny,
+[data-theme='dark'] .monitor-row__muted {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .signal-board__alarm strong {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .signal-board__metrics dt {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .signal-board__metrics dd {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .signal-board__metrics dd.is-alert {
+  color: var(--orange);
+}
+
+[data-theme='dark'] .signal-board__feed-head {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .signal-event__time,
+[data-theme='dark'] .signal-event__tag {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .signal-event__file {
+  color: rgba(233, 229, 216, 0.78);
+}
+
+[data-theme='dark'] .signal-event__tag.is-warn {
+  color: var(--orange);
+}
+
+[data-theme='dark'] .signal-event__tag.is-alert {
+  color: #ff6b4a;
+}
+
+[data-theme='dark'] .signal-event__tag.is-watch {
+  color: #9aadff;
+}
+
+[data-theme='dark'] .signal-board__foot,
+[data-theme='dark'] .monitor-foot {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .assrd-panel__hero,
+[data-theme='dark'] .assrd-panel__mid,
+[data-theme='dark'] .assrd-panel__spike {
+  color: #e9e5d8;
+}
+
+[data-theme='dark'] .assrd-metrics dt {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .assrd-metrics dd {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .assrd-metrics dd.is-hot {
+  color: var(--orange);
+}
+
+[data-theme='dark'] .assrd-event__time,
+[data-theme='dark'] .assrd-event__tag {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .assrd-event__file {
+  color: rgba(233, 229, 216, 0.78);
+}
+
+[data-theme='dark'] .assrd-event__tag.is-warn {
+  color: var(--orange);
 }

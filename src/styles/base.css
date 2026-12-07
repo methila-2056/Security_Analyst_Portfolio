@@ -79,6 +79,141 @@
   background: var(--cobalt);
 }
 
+/* Dark theme — visibility fixes ---------------------------------- */
+
+[data-theme='dark'] .stats-band {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .edu-transcript {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .brief-note {
+  background: rgba(233, 229, 216, 0.05);
+}
+
+[data-theme='dark'] .case-file__visual {
+  background: rgba(233, 229, 216, 0.05);
+}
+
+[data-theme='dark'] .role__tags li {
+  background: rgba(233, 229, 216, 0.05);
+}
+
+[data-theme='dark'] .skill-row__items li:hover {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .chapter__rule {
+  background: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .site-footer .footer-brand__monogram {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .site-footer .footer-brand__copy small {
+  color: rgba(233, 229, 216, 0.64);
+}
+
+[data-theme='dark'] .site-footer .footer-nav a {
+  color: rgba(233, 229, 216, 0.56);
+}
+
+[data-theme='dark'] .site-footer .footer-nav a:hover {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .site-footer .footer-base {
+  color: rgba(233, 229, 216, 0.6);
+}
+
+[data-theme='dark'] .section--skills {
+  background: #12151b;
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .section--skills .chapter {
+  border-top-color: rgba(233, 229, 216, 0.28);
+}
+
+[data-theme='dark'] .section--skills .chapter__rail {
+  color: rgba(233, 229, 216, 0.6);
+}
+
+[data-theme='dark'] .section--skills .chapter__rule {
+  background: rgba(233, 229, 216, 0.28);
+}
+
+[data-theme='dark'] .section--skills .chapter__meta {
+  color: rgba(233, 229, 216, 0.65);
+}
+
+[data-theme='dark'] .section--skills .chapter__title {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .section--skills .chapter__description {
+  color: rgba(233, 229, 216, 0.72);
+}
+
+[data-theme='dark'] .skills-ledger {
+  background: rgba(233, 229, 216, 0.05);
+  border-color: rgba(233, 229, 216, 0.22);
+}
+
+[data-theme='dark'] .skills-ledger__head {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .skills-ledger .micro-label,
+[data-theme='dark'] .skills-loop .micro-label {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .skills-ledger__count {
+  color: rgba(233, 229, 216, 0.6);
+  border-color: rgba(233, 229, 216, 0.24);
+}
+
+[data-theme='dark'] .skills-stack {
+  border-top-color: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .skills-stack li {
+  border-bottom-color: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .skills-stack__name {
+  color: #f4efe5;
+}
+
+[data-theme='dark'] .skills-stack__role {
+  color: rgba(233, 229, 216, 0.65);
+}
+
+[data-theme='dark'] .skills-loop {
+  border-top-color: rgba(233, 229, 216, 0.2);
+}
+
+[data-theme='dark'] .skills-loop span {
+  color: rgba(233, 229, 216, 0.55);
+}
+
+[data-theme='dark'] .skills-ledger__foot {
+  border-top-color: rgba(233, 229, 216, 0.16);
+}
+
+[data-theme='dark'] .skills-ledger__foot p {
+  color: rgba(233, 229, 216, 0.75);
+}
+
+[data-theme='dark'] .skills-ledger__foot a {
+  border-bottom-color: rgba(233, 229, 216, 0.45);
+  color: rgba(233, 229, 216, 0.65);
+}
+
 
 *,
 *::before,

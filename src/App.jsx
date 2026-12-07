@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import About from './components/About';
 import BackToTop from './components/BackToTop';
 import Contact from './components/Contact';
@@ -12,7 +13,64 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import StatsBand from './components/StatsBand';
 
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
 export default function App() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const inAnimations = new Map();
+    const outAnimations = new Map();
+
+    const fadeIn = (el) =>
+      el.animate(
+        [
+          { opacity: 0, transform: 'translateY(80px) scale(0.97)' },
+          { opacity: 1, transform: 'translateY(0px) scale(1)' },
+        ],
+        { duration: 950, easing: EASE, fill: 'forwards' }
+      );
+
+    const fadeOut = (el) =>
+      el.animate(
+        [
+          { opacity: 1, transform: 'translateY(0px) scale(1)' },
+          { opacity: 0, transform: 'translateY(-40px) scale(0.97)' },
+        ],
+        { duration: 900, easing: EASE, fill: 'forwards' }
+      );
+
+    const handleEntries = (entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (entry.isIntersecting) {
+          inAnimations.get(el)?.cancel();
+          inAnimations.set(el, fadeIn(el));
+        } else {
+          const previous = outAnimations.get(el);
+          previous?.cancel();
+          const next = fadeOut(el);
+          outAnimations.set(el, next);
+          next.play();
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(handleEntries, {
+      threshold: 0.2,
+      rootMargin: '0px 0px -6% 0px',
+    });
+
+    const sections = Array.from(document.querySelectorAll('main > section, footer.site-footer'));
+    sections.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+      inAnimations.forEach((anim) => anim.cancel());
+      outAnimations.forEach((anim) => anim.cancel());
+    };
+  }, []);
+
   return (
     <div id="top" className="site">
       <a className="skip-link" href="#main">

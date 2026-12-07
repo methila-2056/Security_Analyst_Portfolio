@@ -2120,7 +2120,7 @@
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(58px);
+    transform: translateY(80px);
   }
   to {
     opacity: 1;
@@ -2131,7 +2131,7 @@
 @keyframes stats-in {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(44px);
   }
   to {
     opacity: 1;
@@ -2142,7 +2142,7 @@
 @keyframes footer-in {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(38px);
   }
   to {
     opacity: 1;
@@ -2153,7 +2153,7 @@
 @keyframes brief-in {
   from {
     opacity: 0;
-    transform: translateY(34px);
+    transform: translateY(58px);
   }
   to {
     opacity: 1;
@@ -2164,7 +2164,7 @@
 @keyframes record-in {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(66px);
   }
   to {
     opacity: 1;
@@ -2175,7 +2175,7 @@
 @keyframes case-in {
   from {
     opacity: 0;
-    transform: translateY(46px) scale(0.985);
+    transform: translateY(78px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -2186,7 +2186,7 @@
 @keyframes skills-in {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(56px);
   }
   to {
     opacity: 1;
@@ -2197,7 +2197,7 @@
 @keyframes credentials-in {
   from {
     opacity: 0;
-    transform: translateY(38px);
+    transform: translateY(64px);
   }
   to {
     opacity: 1;
@@ -2208,7 +2208,7 @@
 @keyframes education-in {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(50px);
   }
   to {
     opacity: 1;
@@ -2219,7 +2219,7 @@
 @keyframes contact-in {
   from {
     opacity: 0;
-    transform: translateY(44px);
+    transform: translateY(72px);
   }
   to {
     opacity: 1;

@@ -45,7 +45,6 @@ export default function Footer() {
 
         <div className="footer-base">
           <span>© 2026 METHILA M</span>
-          <span>PORTFOLIO / VOL. 01</span>
           <a href={`mailto:${profile.email}`}>
             {profile.email} <ArrowUpRight size={12} />
           </a>

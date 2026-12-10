@@ -1376,7 +1376,6 @@ html.theme-anim *::after {
     justify-content: flex-start;
   }
 
-  .footer-base span:nth-child(2),
   .footer-base span:last-child {
     display: none;
   }

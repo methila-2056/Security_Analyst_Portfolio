@@ -92,7 +92,6 @@ export default function Hero() {
       </div>
 
       <div className="frame hero__footer">
-        <span className="hero__foot-note">PORTFOLIO / VOL. 01 — 2026</span>
         <a className="hero__scroll" href="#about">
           Scroll to review <span className="hero__scroll-arrow" aria-hidden="true">↓</span>
         </a>

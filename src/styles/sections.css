@@ -2465,10 +2465,6 @@
     margin-left: auto;
   }
 
-  .hero__foot-note:first-child {
-    display: none;
-  }
-
   .stats-band__label {
     flex-direction: column;
     align-items: flex-start;

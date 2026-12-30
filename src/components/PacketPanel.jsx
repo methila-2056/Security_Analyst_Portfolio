@@ -10,70 +10,75 @@ const TRACKS = [
 export default function PacketPanel() {
   return (
     <div
-      className="packet-panel"
+      className="viz-card viz-packet"
       role="img"
       aria-label="Illustrative network capture: animated packet tracks for TCP, DNS, HTTPS and ICMP, a port exposure table, and protocol distribution."
     >
-      <div className="monitor-top">
-        <span className="monitor-top__id">
+      <div className="viz-top">
+        <span className="viz-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="viz-id">
           NETWORK <i>/</i> ETH0
         </span>
-        <span className="monitor-top__live">
+        <span className="viz-live">
           <span aria-hidden="true" /> LIVE TRACE
         </span>
       </div>
 
-      <div className="packet-panel__trace">
-        <div className="monitor-row">
+      <div className="viz-packet__trace">
+        <div className="viz-row">
           <span>PACKET TRACE</span>
-          <span className="monitor-row__muted">FRAME / 0442</span>
+          <span className="viz-muted">FRAME / 0442</span>
         </div>
 
-        <div className="packet-tracks">
+        <div className="viz-tracks">
           {TRACKS.map((track) => (
-            <div className="packet-track" key={track.protocol}>
-              <span className="packet-track__protocol">{track.protocol}</span>
-              <span className="packet-track__line">
+            <div className="viz-track" key={track.protocol}>
+              <span className="viz-track__proto">{track.protocol}</span>
+              <span className="viz-track__line">
                 <span
-                  className="packet-track__packet"
+                  className={`viz-track__packet viz-track__packet--${track.protocol.toLowerCase()}`}
                   style={{ '--packet-duration': track.duration, '--packet-delay': track.delay }}
                   aria-hidden="true"
                 />
               </span>
-              <span className="packet-track__detail">{track.detail}</span>
+              <span className="viz-track__detail">{track.detail}</span>
             </div>
           ))}
         </div>
 
-        <div className="packet-panel__hex" aria-hidden="true">
+        <div className="viz-hex" aria-hidden="true">
           <span>0000</span> 45 00 00 3c 1c 46 40 00 40 06
-          <span className="packet-panel__hex-muted">.. .. .. .. .. .. .. .. .. ..</span>
+          <span className="viz-hex__muted">.. .. .. .. .. .. .. .. .. ..</span>
         </div>
       </div>
 
-      <div className="packet-panel__bottom">
-        <div className="port-table">
-          <div className="monitor-row">
+      <div className="viz-packet__bottom">
+        <div className="viz-ports">
+          <div className="viz-row">
             <span>PORT SURFACE</span>
-            <span className="monitor-row__muted">TOP 05</span>
+            <span className="viz-muted">TOP 05</span>
           </div>
-          <div className="port-table__rows">
+          <div className="viz-ports__rows">
             {telemetry.ports.map((row) => (
-              <div className="port-row" key={row.port}>
-                <span className="port-row__port">{row.port}</span>
-                <span className="port-row__service">{row.service}</span>
-                <span className={`port-row__state is-${row.tone}`}>{row.state}</span>
+              <div className="viz-port" key={row.port}>
+                <span className="viz-port__port">{row.port}</span>
+                <span className="viz-port__service">{row.service}</span>
+                <span className={`viz-port__state is-${row.tone}`}>{row.state}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="protocol-chart">
-          <div className="monitor-row">
+        <div className="viz-mix">
+          <div className="viz-row">
             <span>PROTOCOL MIX</span>
-            <span className="monitor-row__muted">100%</span>
+            <span className="viz-muted">100%</span>
           </div>
-          <div className="protocol-chart__bars">
+          <div className="viz-bars">
             <div>
               <span>TCP</span>
               <i>
@@ -99,7 +104,7 @@ export default function PacketPanel() {
         </div>
       </div>
 
-      <div className="monitor-foot">
+      <div className="viz-foot">
         <span>WIRESHARK</span>
         <i aria-hidden="true">→</i>
         <span>SURICATA</span>

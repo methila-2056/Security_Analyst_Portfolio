@@ -20,6 +20,8 @@ const workingLoop = [
   { step: 'Report', detail: 'Leave a clear next step' },
 ];
 
+const rowTones = ['butter', 'lilac', 'mint', 'blush', 'sky', 'peach', 'butter'];
+
 export default function Skills() {
   const sectionRef = useRef(null);
 
@@ -74,10 +76,6 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section section--skills" ref={sectionRef}>
-      <span className="skills__ghost" aria-hidden="true">
-        INDEX
-      </span>
-
       <div className="frame">
         <Reveal>
           <SectionHeading
@@ -86,6 +84,7 @@ export default function Skills() {
             title="Fluent in"
             accent="the fine print."
             meta="INDEX / 07"
+            tone="butter"
             description="A working vocabulary across defence, networks, operating systems, and the frameworks that keep analysis honest."
           />
         </Reveal>
@@ -121,7 +120,7 @@ export default function Skills() {
 
             <div className="skills-ledger__foot">
               <p>Tools change. The method travels.</p>
-              <a href="#projects">
+              <a className="chip-link chip-link--arrow" href="#projects">
                 See it applied <ArrowUpRight size={13} />
               </a>
             </div>
@@ -129,7 +128,11 @@ export default function Skills() {
 
           <div className="skills-list">
             {skillGroups.map((group, index) => (
-              <Reveal key={group.title} delay={Math.min(index * 45, 180)} className="skill-row">
+              <Reveal
+                key={group.title}
+                delay={Math.min(index * 45, 180)}
+                className={`skill-row tone-${rowTones[index % rowTones.length]}`}
+              >
                 <div className="skill-row__head">
                   <span className="skill-row__num">{String(index + 1).padStart(2, '0')}</span>
                   <h3>{group.title}</h3>

@@ -128,41 +128,53 @@ export default function Header() {
   return (
     <>
       <header className={`masthead ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="frame masthead__inner">
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <ul>
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <a
-                    className={active === link.id ? 'is-active' : ''}
-                    href={`#${link.id}`}
-                    aria-current={active === link.id ? 'true' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div className="frame masthead__frame">
+          <div className="masthead__dock">
+            <nav className="desktop-nav" aria-label="Primary navigation">
+              <ul>
+                {navLinks.map((link) => (
+                  <li key={link.id}>
+                    <a
+                      className={active === link.id ? 'is-active' : ''}
+                      href={`#${link.id}`}
+                      aria-current={active === link.id ? 'true' : undefined}
+                    >
+                      <span className="desktop-nav__num" aria-hidden="true">
+                        {link.index}
+                      </span>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="masthead__actions">
-            <span className="masthead__status">
-              <span className="pulse-dot" aria-hidden="true" /> OPEN TO WORK
-            </span>
-            <a className="masthead__resume" href={profile.resume} download={profile.resumeName}>
-              Résumé <ArrowDown size={13} />
-            </a>
-            <ThemeToggle />
-            <button
-              ref={toggleRef}
-              type="button"
-              className="menu-trigger"
-              aria-expanded={open}
-              aria-controls="navigation-drawer"
-              onClick={() => setOpen(true)}
-            >
-              Menu <Menu size={17} />
-            </button>
+            <div className="masthead__actions">
+              <span className="masthead__status">
+                <span className="pulse-dot" aria-hidden="true" /> OPEN TO WORK
+              </span>
+              <a
+                className="masthead__resume"
+                href={profile.resume}
+                download={profile.resumeName}
+                aria-label="Download résumé"
+                title="Download résumé"
+              >
+                <ArrowDown size={14} />
+                <span>Résumé</span>
+              </a>
+              <ThemeToggle />
+              <button
+                ref={toggleRef}
+                type="button"
+                className="menu-trigger"
+                aria-expanded={open}
+                aria-controls="navigation-drawer"
+                onClick={() => setOpen(true)}
+              >
+                Menu <Menu size={16} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -179,14 +191,15 @@ export default function Header() {
         aria-hidden={!open}
         inert={!open}
       >
-        <span className="nav-drawer__mark" aria-hidden="true">
-          M.
-        </span>
-
         <div className="nav-drawer__top">
-          <span className="nav-drawer__id">
-            METHILA M
-            <small>PORTFOLIO / 2026</small>
+          <span className="nav-drawer__brand">
+            <span className="nav-drawer__mark" aria-hidden="true">
+              M.
+            </span>
+            <span className="nav-drawer__id">
+              METHILA M
+              <small>PORTFOLIO / 2026</small>
+            </span>
           </span>
           <button ref={closeRef} type="button" className="nav-drawer__close" onClick={closeDrawer}>
             Close <Close size={17} />
@@ -205,7 +218,7 @@ export default function Header() {
                     style={{ '--drawer-delay': `${110 + index * 45}ms` }}
                   >
                     <span className="nav-drawer__number">{link.index}</span>
-                    <span>{link.label}</span>
+                    <span className="nav-drawer__text">{link.label}</span>
                     <ArrowUpRight size={19} className="nav-drawer__arrow" />
                   </a>
                 </li>
@@ -219,13 +232,13 @@ export default function Header() {
             </a>
             <div className="nav-drawer__meta">
               <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={closeDrawer} aria-label="LinkedIn">
-                <Linkedin size={16} /> LinkedIn
+                <Linkedin size={15} /> LinkedIn
               </a>
               <a href={profile.github} target="_blank" rel="noreferrer" onClick={closeDrawer} aria-label="GitHub">
-                <Github size={16} /> GitHub
+                <Github size={15} /> GitHub
               </a>
               <a href={`mailto:${profile.email}`} onClick={closeDrawer} aria-label="Email Methila">
-                <Mail size={16} /> Email
+                <Mail size={15} /> Email
               </a>
             </div>
             <a className="nav-drawer__resume" href={profile.resume} download={profile.resumeName} onClick={closeDrawer}>

@@ -11,6 +11,9 @@ export default function ThemeToggle() {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#17101d' : '#fdf7f3');
     try {
       window.localStorage.setItem('theme', theme);
     } catch {
@@ -31,10 +34,10 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="masthead__theme-toggle"
+      className="theme-toggle"
       onClick={toggleTheme}
-      aria-pressed={!isDark}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
     >
       {isDark ? <Sun size={15} /> : <Moon size={15} />}
       <span>{isDark ? 'Light' : 'Dark'}</span>

@@ -3,9 +3,11 @@ import { ArrowRight } from './Icons';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
+const tones = ['mint', 'lilac'];
+
 export default function Experience() {
   return (
-    <section id="experience" className="section section--record">
+    <section id="experience" className="section section--experience">
       <div className="frame">
         <Reveal>
           <SectionHeading
@@ -14,28 +16,28 @@ export default function Experience() {
             title="Built in"
             accent="production."
             meta="ROLES / 02"
+            tone="mint"
             description="Engineering experience across enterprise data and full-stack product work — shipping features, testing assumptions, and keeping the details honest."
           />
         </Reveal>
 
-        <div className="record-list">
+        <div className="record-grid">
           {experience.map((job, index) => (
-            <Reveal key={job.company} delay={index * 100}>
-              <article className="role">
-                <div className="role__side">
+            <Reveal key={job.company} delay={index * 110} className="record-item">
+              <article className={`role role--${tones[index % tones.length]}`}>
+                <header className="role__top">
                   <span className="role__number">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="role__period">{job.period}</span>
                   <span className="role__type">{job.type}</span>
-                </div>
+                  <span className="role__period">{job.period}</span>
+                </header>
 
-                <div className="role__content">
-                  <header className="role__head">
-                    <div>
-                      <h3>{job.role}</h3>
-                      <p className="role__company">{job.company}</p>
-                    </div>
+                <div className="role__body">
+                  <h3>{job.role}</h3>
+
+                  <div className="role__meta">
+                    <span className="role__company">{job.company}</span>
                     <span className="role__context">{job.context}</span>
-                  </header>
+                  </div>
 
                   <p className="role__summary">{job.summary}</p>
 
@@ -56,12 +58,12 @@ export default function Experience() {
           ))}
         </div>
 
-        <div className="record-foot">
+        <Reveal className="record-foot">
           <p>Two roles. One through-line: reliable systems and clean execution.</p>
-          <a href="#projects">
+          <a className="chip-link chip-link--arrow" href="#projects">
             Next — case files <ArrowRight size={15} />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

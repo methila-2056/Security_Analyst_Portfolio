@@ -8,10 +8,10 @@ import Experience from './components/Experience';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Marquee from './components/Marquee';
 import PageTexture from './components/PageTexture';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import StatsBand from './components/StatsBand';
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -44,11 +44,12 @@ export default function App() {
       for (const entry of entries) {
         const el = entry.target;
         if (entry.isIntersecting) {
+          outAnimations.get(el)?.cancel();
           inAnimations.get(el)?.cancel();
           inAnimations.set(el, fadeIn(el));
         } else {
-          const previous = outAnimations.get(el);
-          previous?.cancel();
+          inAnimations.get(el)?.cancel();
+          outAnimations.get(el)?.cancel();
           const next = fadeOut(el);
           outAnimations.set(el, next);
           next.play();
@@ -82,7 +83,7 @@ export default function App() {
 
       <main id="main" tabIndex={-1}>
         <Hero />
-        <StatsBand />
+        <Marquee />
         <About />
         <Experience />
         <Projects />

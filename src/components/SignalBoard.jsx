@@ -7,6 +7,11 @@ export default function SignalBoard() {
   return (
     <div className="signal-board">
       <div className="signal-board__top">
+        <span className="signal-board__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
         <span className="signal-board__id">
           ASSRD <i>/</i> WATCH-01
         </span>
@@ -22,11 +27,16 @@ export default function SignalBoard() {
           <span className="signal-board__tiny">SIMULATED TELEMETRY</span>
         </div>
 
-        <svg className="signal-chart" viewBox="0 0 520 152" role="img" aria-label="Illustrative file-operation telemetry showing an encryption spike">
+        <svg
+          className="signal-chart"
+          viewBox="0 0 520 152"
+          role="img"
+          aria-label="Illustrative file-operation telemetry showing an encryption spike"
+        >
           <defs>
             <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ff5a2d" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#ff5a2d" stopOpacity="0" />
+              <stop offset="0%" className="signal-chart__stop-a" />
+              <stop offset="100%" className="signal-chart__stop-b" />
             </linearGradient>
           </defs>
 
@@ -47,16 +57,22 @@ export default function SignalBoard() {
           />
 
           <path
-            className="signal-chart__line signal-chart__line--base"
+            className="signal-chart__line"
             d="M0 124 L40 116 L80 127 L120 106 L160 119 L200 110 L240 124 L280 113 L320 128 L360 88 L400 42 L440 24 L480 68 L520 58"
             aria-hidden="true"
           />
 
           <line className="signal-chart__drop" x1="400" y1="16" x2="400" y2="138" aria-hidden="true" />
           <circle className="signal-chart__dot" cx="400" cy="42" r="4.5" aria-hidden="true" />
-          <text className="signal-chart__axis" x="0" y="150">T−60</text>
-          <text className="signal-chart__axis" x="245" y="150">T−30</text>
-          <text className="signal-chart__axis" x="495" y="150" textAnchor="end">NOW</text>
+          <text className="signal-chart__axis" x="0" y="150">
+            T−60
+          </text>
+          <text className="signal-chart__axis" x="245" y="150">
+            T−30
+          </text>
+          <text className="signal-chart__axis" x="495" y="150" textAnchor="end">
+            NOW
+          </text>
         </svg>
 
         <div className="signal-board__alarm">

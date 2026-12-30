@@ -7,12 +7,12 @@ export default function Footer() {
       <div className="frame">
         <div className="footer-main">
           <a className="footer-brand" href="#top">
-            <span className="footer-brand__monogram" aria-hidden="true">
+            <span className="footer-brand__mark" aria-hidden="true">
               M.
             </span>
             <span className="footer-brand__copy">
               <strong>METHILA M</strong>
-              <small>CYBERSECURITY ANALYST</small>
+              <span>CYBERSECURITY ANALYST</span>
             </span>
           </a>
 

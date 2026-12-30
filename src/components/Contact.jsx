@@ -11,6 +11,42 @@ import {
   MapPin,
 } from './Icons';
 import AvailabilitySeal from './AvailabilitySeal';
+import Reveal from './Reveal';
+
+const rows = [
+  {
+    tone: 'sky',
+    icon: <Mail size={16} />,
+    label: 'Email',
+    href: `mailto:${profile.email}`,
+    value: profile.email,
+    external: false,
+  },
+  {
+    tone: 'lilac',
+    icon: <Linkedin size={16} />,
+    label: 'LinkedIn',
+    href: profile.linkedin,
+    value: profile.linkedinLabel,
+    external: true,
+  },
+  {
+    tone: 'mint',
+    icon: <Github size={16} />,
+    label: 'GitHub',
+    href: profile.github,
+    value: profile.githubLabel,
+    external: true,
+  },
+  {
+    tone: 'butter',
+    icon: <MapPin size={16} />,
+    label: 'Based in',
+    href: null,
+    value: profile.locationFull,
+    external: false,
+  },
+];
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -42,7 +78,10 @@ export default function Contact() {
     <section id="contact" className="section section--contact">
       <div className="frame">
         <div className="contact-top">
-          <span className="micro-label">07 / OPEN CHANNEL</span>
+          <span className="contact-top__label">
+            <b>07</b> [ OPEN CHANNEL ]
+          </span>
+          <span className="contact-top__rule" aria-hidden="true" />
           <span className="contact-top__status">
             <span className="pulse-dot" aria-hidden="true" /> AVAILABLE FOR WORK
           </span>
@@ -50,14 +89,17 @@ export default function Contact() {
         </div>
 
         <div className="contact-grid">
-          <div className="contact-copy">
+          <Reveal className="contact-card">
+            <span className="contact-card__tape" aria-hidden="true" />
+            <p className="contact-card__eyebrow">[ SAY HELLO ]</p>
+
             <h2>
               Let&rsquo;s compare
               <br />
               <em>notes.</em>
             </h2>
 
-            <p className="contact-copy__lede">
+            <p className="contact-card__lede">
               Open to cybersecurity analyst roles, SOC teams, and security work that rewards patience
               and precision. If you are building something that needs a careful pair of eyes, my inbox
               is open.
@@ -83,62 +125,41 @@ export default function Contact() {
               </a>
               <span className="contact-actions__note">PDF · One page · Updated 2026</span>
             </div>
-          </div>
+          </Reveal>
 
-          <aside className="contact-panel" aria-label="Contact details">
-            <div className="contact-panel__seal">
+          <Reveal className="contact-side" delay={110}>
+            <div className="contact-side__seal">
               <AvailabilitySeal variant="contact" />
             </div>
 
-            <dl className="contact-list">
-              <div>
-                <dt>
-                  <Mail size={15} /> Email
-                </dt>
-                <dd>
-                  <a href={`mailto:${profile.email}`}>
-                    {profile.email} <ArrowUpRight size={13} />
-                  </a>
-                </dd>
-              </div>
+            <ul className="contact-list" aria-label="Contact details">
+              {rows.map((row) => (
+                <li className={`contact-row tone-${row.tone}`} key={row.label}>
+                  <span className="contact-row__icon" aria-hidden="true">
+                    {row.icon}
+                  </span>
+                  <div className="contact-row__body">
+                    <span className="contact-row__label">{row.label}</span>
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        {...(row.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                      >
+                        {row.value} <ArrowUpRight size={12} />
+                      </a>
+                    ) : (
+                      <span className="contact-row__plain">{row.value}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-              <div>
-                <dt>
-                  <Linkedin size={15} /> LinkedIn
-                </dt>
-                <dd>
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                    {profile.linkedinLabel} <ArrowUpRight size={13} />
-                  </a>
-                </dd>
-              </div>
-
-              <div>
-                <dt>
-                  <Github size={15} /> GitHub
-                </dt>
-                <dd>
-                  <a href={profile.github} target="_blank" rel="noreferrer">
-                    {profile.githubLabel} <ArrowUpRight size={13} />
-                  </a>
-                </dd>
-              </div>
-
-              <div>
-                <dt>
-                  <MapPin size={15} /> Based in
-                </dt>
-                <dd>
-                  <span>{profile.locationFull}</span>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="contact-panel__foot">
+            <div className="contact-side__foot">
               <span>OPEN TO OPPORTUNITIES</span>
               <span>CLASS OF 2027</span>
             </div>
-          </aside>
+          </Reveal>
         </div>
 
         <div className="contact-end">

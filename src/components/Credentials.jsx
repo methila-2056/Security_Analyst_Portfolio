@@ -14,6 +14,7 @@ export default function Credentials() {
             title="The paper"
             accent="trail."
             meta="APPENDIX / 04"
+            tone="sky"
             description="Simulations, teams, and the small proofs that the fundamentals are not just theoretical."
           />
         </Reveal>
@@ -22,29 +23,32 @@ export default function Credentials() {
           <div className="cert-list">
             {certifications.map((cert, index) => (
               <Reveal key={cert.title} delay={index * 90}>
-                <article className={`cert-card cert-card--${index === 0 ? 'cobalt' : 'orange'}`}>
+                <article className={`cert-card cert-card--${index === 0 ? 'sky' : 'blush'}`}>
                   <div className="cert-card__head">
-                    <span>{cert.kind}</span>
-                    <span>CERT / {String(index + 1).padStart(2, '0')}</span>
+                    <span className="cert-card__kind">{cert.kind}</span>
+                    <span className="cert-card__no">CERT / {String(index + 1).padStart(2, '0')}</span>
                   </div>
 
-                  <h3>{cert.title}</h3>
-
-                  <div className="cert-card__issuer">
-                    <span>Issued by</span>
-                    <strong>{cert.issuer}</strong>
+                  <div className="cert-card__body">
+                    <h3>{cert.title}</h3>
+                    <div className="cert-card__issuer">
+                      <span>Issued by</span>
+                      <strong>{cert.issuer}</strong>
+                    </div>
                   </div>
 
                   <div className="cert-card__foot">
                     <span>{cert.date}</span>
-                    <span className="cert-card__stamp">VERIFIED</span>
+                    <span className="cert-card__stamp" aria-hidden="true">
+                      VERIFIED
+                    </span>
                   </div>
                 </article>
               </Reveal>
             ))}
           </div>
 
-          <Reveal className="honor-panel" delay={140}>
+          <Reveal className="honor-panel tone-lilac" delay={140}>
             <div className="honor-panel__head">
               <span className="micro-label">HONOURS / 02</span>
               <Asterisk size={20} />

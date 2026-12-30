@@ -1,13 +1,13 @@
 # Methila M — Cybersecurity Portfolio
 
-A single-page portfolio for Methila M, cybersecurity analyst. Built as an editorial security dossier: warm paper, cobalt ink, signal orange, and monitoring-console visuals.
+A single-page portfolio for Methila M, cybersecurity analyst. Built as a pastel neo-brutalist security dossier: grid paper, hard plum borders, offset shadows, pale blush/lilac/mint/butter/sky/peach accents, and a monitoring-console hero stage.
 
 ## Stack
 
 - Vite 8
 - React 19
 - Tailwind CSS v4 (available through the Vite plugin; the site itself uses a hand-written design system)
-- Self-hosted variable fonts: Fraunces, Manrope, and Azeret Mono
+- Self-hosted variable fonts: Bricolage Grotesque, Fraunces, Manrope, and Azeret Mono
 - No animation library — CSS transitions, keyframes, and IntersectionObserver
 
 ## Run locally
@@ -56,18 +56,21 @@ The live contact panel intentionally lists email, LinkedIn, GitHub, and location
 
 ## Deployment
 
-**Live site:** https://methila-2056.github.io/Security_Analyst_Portfolio/
+**Live site (Netlify):** https://methila-portfolio.netlify.app/
 
-Every push to `main` builds the site and deploys it through GitHub Actions. The workflow is in
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). GitHub Pages is served from the
-Actions artifact, so there is no `gh-pages` branch and no manual build upload.
+**GitHub Pages mirror:** https://methila-2056.github.io/Security_Analyst_Portfolio/
 
-The build output in `dist/` is static. The résumé is served from the base-aware path
-`${import.meta.env.BASE_URL}resume.pdf`, which resolves to `/Security_Analyst_Portfolio/resume.pdf`
-in production.
+The build supports both hosts from the same source:
 
-For a sub-path deployment, set the Vite `base` option in `vite.config.js` and update the résumé
-path in `src/data/portfolio.js`.
+- **Netlify** uses `netlify.toml`: `npm run build`, publish `dist`, Node 22, and `VITE_BASE_PATH=/`.
+- **GitHub Pages** uses [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds
+  with the default `base` of `/Security_Analyst_Portfolio/` and deploys the `dist` artifact.
+
+`vite.config.js` reads `VITE_BASE_PATH` (defaulting to `/Security_Analyst_Portfolio/`). The résumé
+link is base-aware via `${import.meta.env.BASE_URL}resume.pdf`, so it resolves to `/resume.pdf` on
+Netlify and `/Security_Analyst_Portfolio/resume.pdf` on GitHub Pages.
+
+The build output in `dist/` is a static site with no server or redirects required.
 
 ## Notes
 
